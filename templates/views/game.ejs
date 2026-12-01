@@ -11,10 +11,14 @@
 <body>
 
   <!--Audio HTML-->
-  <audio controls loop autoplay>
-    <source src="game_music1.m4a" type="audio/mpeg">
+  <!-- Browsers block autoplay with sound; the script below starts it on the first tap or click. -->
+  <audio id="bgMusic" controls loop preload="none">
+    <source src="game_music1.m4a" type="audio/mp4">
     Your browser does not support the audio element.
   </audio>
+
+  <!--Loading screen: fades out once every texture has loaded-->
+  <div id="loading">Loading room… <span id="loadingProgress">0%</span></div>
 
   <!--Hourglass HTML start-->
   <div class="container-glass">
@@ -87,15 +91,13 @@
 </div>
 
   <div id="container">
+    <div class="vignette"></div>
   </div>
-  <script src="js/lib/three.js">
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
   </script>
-  <script src="js/lib/virtualjoystick.js">
-  </script>
-  <script src="js/panoram.js">
-  </script>
-  <script src="js/items.js">
-  </script>
+  <script type="module" src="js/panoram.js"></script>
 
   <script>
     //click sound JS
@@ -104,16 +106,24 @@
 
     bodies.forEach(body => {
       body.addEventListener("click", () => {
-        audio.play();
+        audio.play().catch(() => {});
       });
     });
+
+    //background music: start on the first interaction (autoplay is blocked)
+    const music = document.getElementById("bgMusic");
+    window.addEventListener("pointerdown", () => {
+      music.volume = 0.6;
+      music.play().catch(() => {});
+    }, { once: true });
 
     //hourglass JS
     var timeleft = 180;
 
     var downloadTimer = setInterval(function(){
     timeleft--;
-    document.getElementById("time").textContent = timeleft == 0 ? 'Done' : timeleft+' Seconds';
+    var timeEl = document.getElementById("time");
+    if (timeEl) timeEl.textContent = timeleft == 0 ? 'Done' : timeleft+' Seconds';
     if(timeleft <= 0)
         clearInterval(downloadTimer);
     },1000);

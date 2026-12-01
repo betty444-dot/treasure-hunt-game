@@ -1,3 +1,7 @@
+html {
+  overflow: hidden;             /* stop off-screen popup parts from widening the page on phones */
+}
+
 body {
   background-color: #000000;
   margin: 0px;
@@ -49,10 +53,11 @@ audio{
 .container-glass {
 	position: absolute;
   top: 8%;
-  left: 90%;
+  right: 10px;                  /* was left: 90%, which pushed it off-screen and widened the page on phones */
   height: 150px;
   width: 150px;
 }
+
 
 .txt-center {
 	text-align: center;
@@ -164,3 +169,110 @@ audio{
 }
 
 
+
+/* ---- 3D view, HUD and loading (used by js/panoram.js) ---- */
+
+#container canvas {
+  display: block;
+  touch-action: none;           /* let drag/pinch reach the game instead of scrolling the page */
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+body.loaded #container canvas {
+  opacity: 1;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  color: #e2cba5;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  z-index: 5;
+  transition: opacity 0.8s ease;
+}
+body.loaded #loading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Darkened edges pull the eye to the center and hide how flat the edges of the picture are. */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.container-glass,
+.popup {
+  z-index: 2;
+}
+
+#scoreDisplay {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 3;
+  color: #fff;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+}
+
+#containerItems {
+  position: absolute;
+  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  padding: 5px 5px 5px 0;
+  color: #e4e4e4;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+#containerItems .item-entry {
+  display: inline-block;
+  padding: 3px 10px;
+  transition: color 0.4s ease;
+}
+#containerItems .item-entry.found {
+  text-decoration: line-through;
+  color: #936868;
+}
+
+#submitScoreButton {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 10px;
+  background-color: #01fe87;
+  color: #000;
+  border: none;
+  cursor: pointer;
+}
+
+/* Phones: keep the hourglass and the time-over popup on screen. (Last in the file so it wins.) */
+@media (max-width: 600px) {
+  .container-glass {
+    top: auto;
+    bottom: 50px;
+    height: 90px;
+    width: 90px;
+  }
+  #containerItems {
+    font-size: 12px;
+  }
+  .popup {
+    left: 15%;
+  }
+}
