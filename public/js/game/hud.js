@@ -1,23 +1,50 @@
-// Score, item list, loading progress and the submit button.
-// Styles live in css/game-style.css.
+// Score, item lists, loading progress, room fades and the submit button.
 
-export function createHud(container, itemNames) {
+// rooms: [{ id, title, items: [{ key, label }] }] for every room, so the total is known before any room loads.
+export function createHud(container, rooms) {
+  const total = rooms.reduce((n, r) => n + r.items.length, 0);
+  const found = new Map(rooms.map((r) => [r.id, new Set()]));
+  let score = 0;
+  let currentRoom = null;
+  localStorage.setItem('gameScore', '0');
+  localStorage.setItem('gameTotal', String(total));
+
   const scoreDisplay = document.createElement('div');
   scoreDisplay.id = 'scoreDisplay';
-  scoreDisplay.textContent = 'Score: 0';
   container.appendChild(scoreDisplay);
 
   const list = document.createElement('div');
   list.id = 'containerItems';
-  const entries = new Map();
-  for (const name of itemNames) {
-    const entry = document.createElement('div');
-    entry.className = 'item-entry';
-    entry.textContent = name;
-    list.appendChild(entry);
-    entries.set(name, entry);
-  }
+  const entries = document.createElement('div');
+  const progressLine = document.createElement('div');
+  progressLine.id = 'roomProgress';
+  list.append(entries, progressLine);
   container.appendChild(list);
+
+  function renderScore() {
+    scoreDisplay.textContent = `Score: ${score} / ${total}`;
+  }
+
+  function renderList() {
+    entries.replaceChildren();
+    const room = rooms.find((r) => r.id === currentRoom);
+    if (!room) return;
+    for (const item of room.items) {
+      const entry = document.createElement('div');
+      entry.className = 'item-entry';
+      entry.dataset.key = item.key;
+      entry.textContent = item.label;
+      if (found.get(room.id).has(item.key)) entry.classList.add('found');
+      entries.appendChild(entry);
+    }
+    progressLine.replaceChildren(...rooms.map((r) => {
+      const span = document.createElement('span');
+      span.textContent = `${r.title} ${found.get(r.id).size}/${r.items.length}`;
+      if (r.id === currentRoom) span.className = 'current';
+      return span;
+    }));
+  }
+  renderScore();
 
   const hint = document.createElement('div');
   hint.id = 'controlsHint';
@@ -26,7 +53,11 @@ export function createHud(container, itemNames) {
     : 'Drag to look · WASD or click the floor to walk · click an item to collect it';
   container.appendChild(hint);
 
-  // Credits: a small button that opens a list of the artists (from models/credits.json).
+  const toastEl = document.createElement('div');
+  toastEl.id = 'toast';
+  container.appendChild(toastEl);
+  let toastTimer = null;
+
   const creditsButton = document.createElement('button');
   creditsButton.id = 'creditsButton';
   creditsButton.textContent = 'Credits';
@@ -37,7 +68,7 @@ export function createHud(container, itemNames) {
     if (!creditsPanel.dataset.filled) {
       try {
         const rows = await (await fetch('models/credits.json')).json();
-        const list = document.createElement('ul');
+        const ul = document.createElement('ul');
         for (const row of rows) {
           const li = document.createElement('li');
           const link = document.createElement('a');
@@ -45,12 +76,18 @@ export function createHud(container, itemNames) {
           link.target = '_blank';
           link.rel = 'noopener';
           link.textContent = row.name;
-          li.append(link, ` by ${row.authors.join(', ') || 'Poly Haven'} (${row.license})`);
-          list.appendChild(li);
+          const license = document.createElement('a');
+          license.href = row.licenseUrl;
+          license.target = '_blank';
+          license.rel = 'noopener';
+          license.textContent = row.license;
+          li.append(link, ` by ${row.authors.join(', ') || row.source} (${row.source}, `, license, ')');
+          if (row.changes) li.append(`. Changes: ${row.changes}`);
+          ul.appendChild(li);
         }
         const heading = document.createElement('p');
-        heading.textContent = 'Room models and textures from Poly Haven (CC0). Rendering: three.js (MIT).';
-        creditsPanel.append(heading, list);
+        heading.textContent = 'Models, textures and sky from Poly Haven and ambientCG. Textiles, trees and architecture are generated in code. Rendering: three.js (MIT).';
+        creditsPanel.append(heading, ul);
         creditsPanel.dataset.filled = '1';
       } catch {
         creditsPanel.textContent = 'Credits could not be loaded.';
@@ -61,23 +98,59 @@ export function createHud(container, itemNames) {
   container.append(creditsButton, creditsPanel);
 
   const progress = document.getElementById('loadingProgress');
-  let score = 0;
-  localStorage.setItem('gameScore', '0');
+  const startButton = document.getElementById('startButton');
+  const fadeEl = document.getElementById('fade');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   return {
+    get allFound() { return score >= total; },
+
     setProgress(fraction) {
       if (progress) progress.textContent = Math.round(fraction * 100) + '%';
     },
-    setLoaded() {
-      document.body.classList.add('loaded');
-      setTimeout(() => hint.classList.add('hidden'), 7000);
+
+    // Resolves when Start is pressed.
+    ready() {
+      document.body.classList.add('ready');
+      return new Promise((resolve) => {
+        startButton.addEventListener('click', () => {
+          document.body.classList.add('playing');
+          setTimeout(() => hint.classList.add('hidden'), 7000);
+          resolve();
+        }, { once: true });
+        startButton.focus();
+      });
     },
-    markFound(name) {
+
+    setRoom(id) {
+      currentRoom = id;
+      renderList();
+    },
+
+    markFound(roomId, key) {
+      found.get(roomId).add(key);
       score += 1;
       localStorage.setItem('gameScore', String(score));
-      scoreDisplay.textContent = 'Score: ' + score;
-      entries.get(name)?.classList.add('found');
+      renderScore();
+      renderList();
     },
+
+    async fade(on) {
+      fadeEl.textContent = '';
+      fadeEl.classList.toggle('on', on);
+      await wait(on ? 320 : 50);
+    },
+    fadeProgress(fraction) {
+      fadeEl.textContent = `Loading… ${Math.round(fraction * 100)}%`;
+    },
+
+    toast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    },
+
     showSubmit() {
       if (document.getElementById('submitScoreButton')) return;
       const button = document.createElement('button');

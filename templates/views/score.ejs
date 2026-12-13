@@ -11,7 +11,7 @@
 </head>
 <body>
     <h1 class="main-heading">Enter Your Score</h1>
-    <h3 class="score-para" id="scoreDisplay">Your Score: <span id="scoreValue">0</span> out of 23</h3>
+    <h3 class="score-para" id="scoreDisplay">Your Score: <span id="scoreValue">0</span> out of <span id="scoreTotal">0</span></h3>
     <form action="/score" method="POST">
         <label class="name-label">Name: </label>
         <input class="name-input" type="text" name="name" required>
@@ -23,6 +23,7 @@
         // Load score from localStorage
         const score = localStorage.getItem('gameScore') || 0;
         document.getElementById('scoreValue').textContent = score;
+        document.getElementById('scoreTotal').textContent = localStorage.getItem('gameTotal') || '?';
         document.getElementById('scoreInput').value = score;
     </script>
 </body>

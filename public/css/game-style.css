@@ -53,7 +53,7 @@ audio{
 .container-glass {
 	position: absolute;
   top: 8%;
-  right: 10px;                  /* was left: 90%, which pushed it off-screen and widened the page on phones */
+  right: 10px;                  /* left: 90% overflows the page on phones */
   height: 150px;
   width: 150px;
 }
@@ -170,15 +170,13 @@ audio{
 
 
 
-/* ---- 3D view, HUD and loading (used by js/panoram.js) ---- */
-
 #container canvas {
   display: block;
   touch-action: none;           /* let drag/pinch reach the game instead of scrolling the page */
   opacity: 0;
   transition: opacity 1.2s ease;
 }
-body.loaded #container canvas {
+body.ready #container canvas {
   opacity: 1;
 }
 
@@ -186,22 +184,113 @@ body.loaded #container canvas {
   position: fixed;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
+  gap: 18px;
   color: #e2cba5;
   font-family: Arial, sans-serif;
   font-size: 18px;
   letter-spacing: 0.05em;
-  z-index: 5;
-  transition: opacity 0.8s ease;
+  z-index: 6;
+  transition: opacity 0.8s ease, background-color 0.8s ease;
 }
-body.loaded #loading {
+body.ready #loading {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+body.ready #loadingText {
+  display: none;
+}
+#startButton {
+  position: static;
+  display: none;
+  padding: 12px 42px;
+  border: 1px solid #e2cba5;
+  border-radius: 28px;
+  background: rgba(30, 18, 8, 0.75);
+  color: #ffe0b0;
+  font: bold 20px Arial, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+#startButton:hover,
+#startButton:focus-visible {
+  background: rgba(120, 60, 20, 0.85);
+  outline: none;
+}
+#startNote {
+  display: none;
+  font-size: 13px;
+  color: #cdb89a;
+}
+body.ready #startButton,
+body.ready #startNote {
+  display: block;
+}
+body.playing #loading {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Darkened edges pull the eye to the center and hide how flat the edges of the picture are. */
+.container-glass {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+body.playing .container-glass {
+  opacity: 1;
+}
+#timeLeft {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  text-align: center;
+  color: #ffe0b0;
+  font: bold 15px Arial, sans-serif;
+  text-shadow: 0 1px 3px #000;
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #e2cba5;
+  font: 16px Arial, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#fade.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#toast {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffe0b0;
+  font: 16px Arial, sans-serif;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#toast.show {
+  opacity: 1;
+}
+
+/* Hides the flat look at the picture edges. */
 .vignette {
   position: fixed;
   inset: 0;
@@ -247,6 +336,17 @@ body.loaded #loading {
 #containerItems .item-entry.found {
   text-decoration: line-through;
   color: #936868;
+}
+#roomProgress {
+  font-size: 11px;
+  color: #b9a588;
+  letter-spacing: 0.04em;
+}
+#roomProgress span {
+  padding: 0 8px;
+}
+#roomProgress span.current {
+  color: #ffe0b0;
 }
 
 #submitScoreButton {
@@ -314,7 +414,7 @@ body.loaded #loading {
   color: #ffb347;
 }
 
-/* Phones: keep the hourglass and the time-over popup on screen. (Last in the file so it wins.) */
+/* Phones. Keep this last so it overrides the rules above. */
 @media (max-width: 600px) {
   .container-glass {
     top: auto;

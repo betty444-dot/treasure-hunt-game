@@ -14,11 +14,7 @@ function radialTexture(inner, outer) {
   return t;
 }
 
-// Contact shadows: a soft dark patch under each object standing on the floor.
-// The sun's shadow map only covers what the window light hits, and the lamp
-// and sky light cast no shadows at all, so without these the furniture would
-// look like it hovers. Darkening right where an object meets the floor is
-// the cue the eye uses to decide that it is touching the ground.
+// The sun shadow map misses most floor props and the lamp casts none, so without these props look like they float.
 export function addContactShadows(scene, props) {
   const texture = radialTexture('rgba(0,0,0,0.85)', 'rgba(0,0,0,0)');
   const material = new THREE.MeshBasicMaterial({
@@ -44,17 +40,13 @@ export function addContactShadows(scene, props) {
   return shadows;
 }
 
-// A visible beam of sunlight from the window to the floor. It is an open
-// box (four sides, no caps) stretched along the sun's direction, drawn with
-// additive blending and fading out along its length. Real light shafts come
-// from dust in the air scattering light; this fakes the look cheaply.
+// Fake sunbeam: an open box along the sun direction, additive, fading along its length.
 export function createLightShaft(windowRect, wallZ, sunDirection) {
   const { x0, x1, y0, y1 } = windowRect;
   const corners = [
     new THREE.Vector3(x0, y0, wallZ), new THREE.Vector3(x1, y0, wallZ),
     new THREE.Vector3(x1, y1, wallZ), new THREE.Vector3(x0, y1, wallZ),
   ];
-  // Extend each corner along the light until it reaches the floor.
   const dir = sunDirection.clone().normalize();
   const far = corners.map((c) => c.clone().addScaledVector(dir, Math.min(6, (c.y - 0.01) / -dir.y)));
 
@@ -73,10 +65,7 @@ export function createLightShaft(windowRect, wallZ, sunDirection) {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geometry.computeVertexNormals();
-  // Brightness also depends on the viewing angle: looking straight through a
-  // side means looking through a lot of lit air, while a side seen edge-on is
-  // the thin rim of the beam. Fading by that angle gives the beam soft edges
-  // instead of the hard outline of a glowing box.
+  // Fading by view angle gives soft edges instead of a glowing box outline.
   const shaft = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
     vertexShader: /* glsl */ `
       varying vec3 vColor;
@@ -104,17 +93,16 @@ export function createLightShaft(windowRect, wallZ, sunDirection) {
   return shaft;
 }
 
-// Dust motes: most float inside the light shaft (where real dust is
-// visible), a few drift around the room. Being small, bright and at many
-// different distances, they add parallax as you move.
-export function createDust(shaft, roomBox, count = 260) {
-  const { corners, far } = shaft.userData;
+// Most motes float in the shaft; with no shaft (outdoors) they all drift inside roomBox.
+export function createDust(shaft, roomBox, count = 260, { color = '255,236,200', size = 0.012, opacity = 0.8, yRange = [0.3, 2.4] } = {}) {
+  const { corners, far } = shaft?.userData ?? {};
+  const inShaft = shaft ? 0.75 : 0;
   const positions = new Float32Array(count * 3);
   const speeds = new Float32Array(count);
   const p = new THREE.Vector3(), q = new THREE.Vector3();
   for (let i = 0; i < count; i++) {
-    if (i < count * 0.75) {
-      // random point inside the shaft: blend across the window, then along the beam
+    if (i < count * inShaft) {
+      // across the window opening, then along the beam
       const u = Math.random(), v = Math.random(), t = Math.random() * 0.9;
       p.lerpVectors(corners[0], corners[1], u).lerp(q.lerpVectors(corners[3], corners[2], u), v);
       q.lerpVectors(far[0], far[1], u).lerp(new THREE.Vector3().lerpVectors(far[3], far[2], u), v);
@@ -122,7 +110,7 @@ export function createDust(shaft, roomBox, count = 260) {
     } else {
       p.set(
         THREE.MathUtils.lerp(roomBox.min.x, roomBox.max.x, Math.random()),
-        THREE.MathUtils.lerp(0.3, 2.4, Math.random()),
+        THREE.MathUtils.lerp(yRange[0], yRange[1], Math.random()),
         THREE.MathUtils.lerp(roomBox.min.z, roomBox.max.z, Math.random())
       );
     }
@@ -133,10 +121,11 @@ export function createDust(shaft, roomBox, count = 260) {
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const base = positions.slice();
   const points = new THREE.Points(geometry, new THREE.PointsMaterial({
-    size: 0.012, map: radialTexture('rgba(255,236,200,1)', 'rgba(255,236,200,0)'),
-    transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending,
+    size, map: radialTexture(`rgba(${color},1)`, `rgba(${color},0)`),
+    transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   points.raycast = () => {};
+  points.name = 'dust';
   points.userData.update = (time) => {
     const arr = geometry.attributes.position.array;
     for (let i = 0; i < count; i++) {
@@ -150,7 +139,6 @@ export function createDust(shaft, roomBox, count = 260) {
   return points;
 }
 
-// Candle-like flicker: a few slow sine waves plus a little noise.
 export function flicker(light, baseIntensity, time) {
   const f = 0.85
     + Math.sin(time * 7.3) * 0.05
