@@ -81,12 +81,13 @@ export function createHud(container, rooms) {
           license.target = '_blank';
           license.rel = 'noopener';
           license.textContent = row.license;
-          li.append(link, ` by ${row.authors.join(', ') || row.source} (${row.source}, `, license, ')');
+          const author = row.authorUrl ? Object.assign(document.createElement('a'), { href: row.authorUrl, target: '_blank', rel: 'noopener', textContent: row.authors[0] }) : (row.authors.join(', ') || row.source);
+          li.append(link, ' by ', author, ` (${row.source}, `, license, ')');
           if (row.changes) li.append(`. Changes: ${row.changes}`);
           ul.appendChild(li);
         }
         const heading = document.createElement('p');
-        heading.textContent = 'Models, textures and sky from Poly Haven and ambientCG. Textiles, trees and architecture are generated in code. Rendering: three.js (MIT).';
+        heading.textContent = 'Models, textures and sky from Poly Haven, ambientCG and Sketchfab. Textiles, trees, forest and architecture are generated in code. Rendering: three.js (MIT).';
         creditsPanel.append(heading, ul);
         creditsPanel.dataset.filled = '1';
       } catch {

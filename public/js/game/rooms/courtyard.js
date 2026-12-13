@@ -275,7 +275,7 @@ function grassSpots(count) {
   return spots;
 }
 
-// Models from Poly Haven (CC0). Field meanings are listed in props.js.
+// Models from Poly Haven (CC0) and Sketchfab (CC0 and CC BY 4.0, see CREDITS.md). Field meanings are listed in props.js.
 const PROPS = [
   { key: 'quiver', id: 'quiver_tree_02', x: 3.4, z: -3.2, rotY: 0.6, scale: 2.4 },
   { key: 'pachira1', id: 'pachira_aquatica_01', x: -3.85, z: -3.3, rotY: 0.4 },
@@ -303,10 +303,10 @@ const PROPS = [
   { key: 'bowl', id: 'wooden_bowl_02', x: -1.05, y: 0.012, z: -0.1, rotY: 0.5, find: 'Wooden bowl' },
   { key: 'enamelPot', id: 'pot_enamel_01', x: -3.95, z: -2.2, rotY: 1.1, find: 'Enamel pot' },
   { key: 'shell', id: 'lambis_shell', x: -0.65, z: -3.45, rotY: 2.2, find: 'Seashell' },
-  { key: 'clayJug', id: 'jug_01', x: 4.05, z: 2.6, rotY: -0.9, find: 'Clay jug' },
-  { key: 'brassPot', id: 'brass_pot_02', x: 3.35, z: -2.0, rotY: 0.3, find: 'Brass pot' },
-  { key: 'jar', id: 'ceramic_vase_04', x: -4.05, z: 3.55, rotY: 0, find: 'Painted jar' },
-  { key: 'sweetPotato', id: 'sweet_potato', on: 'basket', x: 3.3, z: 3.5, rotY: 1.3, find: 'Sweet potato' },
+  { key: 'zeer', id: 'zeer', x: 4.0, z: 2.75, rotY: -0.9, find: 'Clay water jar' },
+  { key: 'cookingPot', id: 'marmite', x: 3.35, z: -2.0, rotY: 0.3, find: 'Cooking pot' },
+  { key: 'calabash', id: 'calabash_bowl', x: -4.05, z: 3.55, rotY: 0, find: 'Calabash bowl' },
+  { key: 'siftingBasket', id: 'sifting_basket', x: 3.9, z: 3.6, rotY: 1.3, find: 'Sifting basket' },
 ];
 
 export default {
@@ -316,6 +316,7 @@ export default {
   entrances: {
     start: { x: -3.65, z: 0.15, lookAt: [1.5, 1.9, -1.4] },
     house: { x: -3.65, z: 0.15, lookAt: [1.5, 1.9, -1.4] }, // through the west door, looking into the yard
+    veranda: { x: 3.65, z: 1.4, lookAt: [-2.2, 1.8, -1.6] },
   },
 
   async build({ loaders, isTouch, maxAnisotropy, loadProps }) {
@@ -381,6 +382,7 @@ export default {
       obstacles,
       doors: [
         { to: 'house', x: -W + 0.28, z: (HOUSE_DOOR.z0 + HOUSE_DOOR.z1) / 2, r: 0.3 },
+        { to: 'veranda', x: W - 0.28, z: (GATE.z0 + GATE.z1) / 2, r: 0.3 },
       ],
       ambience: {
         background: sky,

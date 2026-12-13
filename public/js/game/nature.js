@@ -12,7 +12,7 @@ export function seededRandom(seed) {
   };
 }
 
-function taperedTube(curve, r0, r1, segments, radial, barkTile) {
+export function taperedTube(curve, r0, r1, segments, radial, barkTile) {
   const frames = curve.computeFrenetFrames(segments, false);
   const positions = [], normals = [], uvs = [], index = [];
   const length = curve.getLength();
@@ -296,4 +296,127 @@ export function createWater(radius) {
     normalMap.offset.set(time * 0.012, time * 0.008);
   };
   return water;
+}
+
+// One whole tree per card, for the distant forest.
+export function treeCardTexture(leafImage, { seed = 1, size = 512, leaves = 340 } = {}) {
+  const rand = seededRandom(seed);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.strokeStyle = '#2b2118';
+  ctx.lineCap = 'round';
+  const limb = (x, y, angle, length, width, depth) => {
+    const x1 = x + Math.cos(angle) * length, y1 = y - Math.sin(angle) * length;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo((x + x1) / 2 + (rand() - 0.5) * length * 0.3, (y + y1) / 2, x1, y1);
+    ctx.stroke();
+    if (depth > 0) {
+      limb(x1, y1, angle + 0.35 + rand() * 0.4, length * 0.7, width * 0.6, depth - 1);
+      limb(x1, y1, angle - 0.35 - rand() * 0.4, length * 0.7, width * 0.6, depth - 1);
+    }
+  };
+  limb(size / 2, size, Math.PI / 2 + (rand() - 0.5) * 0.15, size * 0.38, size * 0.045, 3);
+
+  const sw = leafImage.width / 2, sh = leafImage.height;
+  for (let i = 0; i < leaves; i++) {
+    const layer = i / leaves;
+    const a = rand() * Math.PI * 2, d = Math.sqrt(rand());
+    const x = size / 2 + Math.cos(a) * d * size * 0.44;
+    const y = size * 0.36 + Math.sin(a) * d * size * 0.3;
+    // lower leaves sit in the crown's own shade
+    const shade = 0.4 + layer * 0.45 - Math.max(0, (y / size - 0.36)) * 0.6;
+    const scale = (0.045 + rand() * 0.035) * size / sh;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rand() * Math.PI * 2);
+    ctx.filter = `brightness(${shade.toFixed(2)}) saturate(0.85)`;
+    ctx.drawImage(leafImage, 0, 0, sw, sh, (-sw * scale) / 2, -sh * scale / 2, sw * scale, sh * scale);
+    ctx.restore();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Rings of tree cards facing `center`; fog hides that they are flat. One draw call per texture.
+export function createForest(texture, { center = new THREE.Vector3(), groundY = 0, rings, seed = 21 }) {
+  const rand = seededRandom(seed);
+  const total = rings.reduce((n, r) => n + r.count, 0);
+  const card = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0);
+  const material = foliageMaterial(texture, { center, swayAmount: 0.015, roughness: 0.9, upNormals: true });
+  const forest = new THREE.InstancedMesh(card, material, total);
+  forest.name = 'forest';
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  let i = 0;
+  for (const ring of rings) {
+    for (let k = 0; k < ring.count; k++, i++) {
+      const a = ((k + rand() * 0.8) / ring.count) * Math.PI * 2;
+      const r = THREE.MathUtils.lerp(ring.near, ring.far, rand());
+      p.set(center.x + Math.cos(a) * r, groundY, center.z + Math.sin(a) * r);
+      q.setFromAxisAngle(up, Math.atan2(center.x - p.x, center.z - p.z) + (rand() - 0.5) * 0.5);
+      const h = THREE.MathUtils.lerp(ring.height[0], ring.height[1], rand());
+      s.set(h * (0.8 + rand() * 0.4) * (rand() < 0.5 ? -1 : 1), h, 1);
+      forest.setMatrixAt(i, m.compose(p, q, s));
+    }
+  }
+  forest.instanceMatrix.needsUpdate = true;
+  forest.computeBoundingSphere();
+  forest.raycast = () => {};
+  forest.userData.update = (time) => { material.userData.uniforms.uTime.value = time; };
+  return forest;
+}
+
+export function vineTexture(leafImage, { seed = 3, width = 128, height = 512 } = {}) {
+  const rand = seededRandom(seed);
+  const c = document.createElement('canvas');
+  c.width = width;
+  c.height = height;
+  const ctx = c.getContext('2d');
+  const stemX = (y) => width / 2 + Math.sin(y / height * 7 + seed) * width * 0.12;
+  ctx.strokeStyle = '#3d4a22';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let y = 0; y <= height; y += 8) ctx.lineTo(stemX(y), y);
+  ctx.stroke();
+  const sw = leafImage.width / 2, sh = leafImage.height;
+  for (let y = 10; y < height - 10; y += 16 + rand() * 12) {
+    const side = rand() < 0.5 ? -1 : 1;
+    const scale = (0.32 + rand() * 0.18) * width / sh;
+    ctx.save();
+    ctx.translate(stemX(y), y);
+    // the strip is drawn upside down (see createVines), so leaves point up here to hang down in the room
+    ctx.rotate(side * (0.6 + rand() * 0.5));
+    ctx.filter = `brightness(${(0.6 + rand() * 0.4).toFixed(2)})`;
+    ctx.drawImage(leafImage, 0, 0, sw, sh, (-sw * scale) / 2, -sh * scale, sw * scale, sh * scale);
+    ctx.restore();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// anchors: [{ x, y, z, length, rotY }]. The card hangs down from its anchor.
+export function createVines(texture, anchors, { width = 0.32, seed = 8 } = {}) {
+  const rand = seededRandom(seed);
+  // Turned upside down so uv.y = 0 is at the anchor and the free end sways most.
+  const card = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0).rotateZ(Math.PI);
+  const material = foliageMaterial(texture, { center: new THREE.Vector3(), swayAmount: 0.06, upNormals: true });
+  const vines = new THREE.InstancedMesh(card, material, anchors.length);
+  vines.name = 'vines';
+  vines.castShadow = true;
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  anchors.forEach((a, i) => {
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), a.rotY ?? rand() * Math.PI);
+    s.set(width * (rand() < 0.5 ? -1 : 1), a.length, 1);
+    vines.setMatrixAt(i, m.compose(p.set(a.x, a.y, a.z), q, s));
+  });
+  vines.instanceMatrix.needsUpdate = true;
+  vines.computeBoundingSphere();
+  vines.raycast = () => {};
+  vines.userData.update = (time) => { material.userData.uniforms.uTime.value = time; };
+  return vines;
 }

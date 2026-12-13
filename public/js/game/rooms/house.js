@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { applyBoxUV, surfaceMaterial, mesh } from '../materials.js';
-import { createLightShaft, createDust, flicker } from '../effects.js';
+import { createLightShaft, createDust, flicker, glowSprite } from '../effects.js';
 
 // The starting room: a thatched house. Units are meters.
 
@@ -183,24 +183,6 @@ const PROPS = [
   { key: 'smallBasket', id: 'wicker_basket_01', x: 0.35, z: -0.95, rotY: 0.3, find: 'Small basket' },
   { key: 'plate', id: 'carved_wooden_plate', on: 'shelf', from: 0.75, x: 1.6, z: -2.2, rotY: 0, tilt: [1.25, 0, 0], scale: 0.85, find: 'Carved plate' },
 ];
-
-function glowSprite() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, 'rgba(255,200,120,1)');
-  g.addColorStop(0.3, 'rgba(255,140,50,0.35)');
-  g.addColorStop(1, 'rgba(255,120,40,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 64, 64);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-  sprite.scale.setScalar(0.35);
-  sprite.raycast = () => {};
-  return sprite;
-}
 
 export default {
   id: 'house',

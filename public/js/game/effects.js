@@ -147,3 +147,101 @@ export function flicker(light, baseIntensity, time) {
     + (Math.random() - 0.5) * 0.04;
   light.intensity = baseIntensity * f;
 }
+
+// Brightness rides on vertex colors: with additive blending, black is invisible.
+export function createFireflies(box, count = 60, { size = 0.06 } = {}) {
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const base = new Float32Array(count * 3);
+  const phase = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    base[i * 3] = THREE.MathUtils.lerp(box.min.x, box.max.x, Math.random());
+    base[i * 3 + 1] = THREE.MathUtils.lerp(box.min.y, box.max.y, Math.random());
+    base[i * 3 + 2] = THREE.MathUtils.lerp(box.min.z, box.max.z, Math.random());
+    phase[i] = Math.random() * 100;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const points = new THREE.Points(geometry, new THREE.PointsMaterial({
+    size, map: radialTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)'), vertexColors: true,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  }));
+  points.name = 'fireflies';
+  points.raycast = () => {};
+  points.frustumCulled = false;
+  points.userData.update = (time) => {
+    for (let i = 0; i < count; i++) {
+      const k = i * 3, t = time + phase[i];
+      positions[k] = base[k] + Math.sin(t * 0.31) * 0.6 + Math.sin(t * 0.9) * 0.12;
+      positions[k + 1] = base[k + 1] + Math.sin(t * 0.23 + 1.1) * 0.35;
+      positions[k + 2] = base[k + 2] + Math.cos(t * 0.27) * 0.6;
+      // short glows with long dark gaps
+      const glow = Math.pow(Math.max(0, Math.sin(t * 0.8)), 6);
+      colors[k] = 0.75 * glow; colors[k + 1] = 1.0 * glow; colors[k + 2] = 0.35 * glow;
+    }
+    geometry.attributes.position.needsUpdate = true;
+    geometry.attributes.color.needsUpdate = true;
+  };
+  return points;
+}
+
+function mistTexture(size = 256) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  // each blob is also drawn one tile over in every direction, so the texture repeats without seams
+  for (let i = 0; i < 40; i++) {
+    const x = Math.random() * size, y = Math.random() * size, r = size * (0.1 + Math.random() * 0.25);
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) {
+      const g = ctx.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.22)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x + dx - r, y + dy - r, r * 2, r * 2);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+// Ground mist: stacked horizontal sheets with a drifting cloud texture.
+export function createMist({ size = 60, heights = [0.1, 0.45, 0.8], color = 0xb7d0cf, opacity = 0.55, center = new THREE.Vector3() } = {}) {
+  const group = new THREE.Group();
+  group.name = 'mist';
+  const sheets = heights.map((y, i) => {
+    const map = mistTexture();
+    map.repeat.setScalar(size / 12);
+    const sheet = new THREE.Mesh(
+      new THREE.PlaneGeometry(size, size).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map, color, transparent: true, opacity: opacity * (1 - i * 0.25), depthWrite: false }),
+    );
+    sheet.position.set(center.x, center.y + y, center.z);
+    sheet.raycast = () => {};
+    group.add(sheet);
+    return map;
+  });
+  group.userData.update = (time) => {
+    sheets.forEach((map, i) => map.offset.set(time * (0.004 + i * 0.002), time * 0.002 * (i - 1)));
+  };
+  return group;
+}
+
+export function glowSprite() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,200,120,1)');
+  g.addColorStop(0.3, 'rgba(255,140,50,0.35)');
+  g.addColorStop(1, 'rgba(255,120,40,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  sprite.scale.setScalar(0.35);
+  sprite.raycast = () => {};
+  return sprite;
+}
