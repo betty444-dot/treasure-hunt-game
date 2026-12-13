@@ -261,6 +261,59 @@ body.loaded #loading {
   cursor: pointer;
 }
 
+#controlsHint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #e2cba5;
+  font: 14px Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+#controlsHint.hidden {
+  opacity: 0;
+}
+
+#creditsButton {
+  bottom: 16px;
+  left: 16px;
+  z-index: 4;
+  padding: 4px 10px;
+  border: 1px solid rgba(226, 203, 165, 0.5);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #e2cba5;
+  font: 12px Arial, sans-serif;
+  cursor: pointer;
+}
+#creditsPanel {
+  position: absolute;
+  bottom: 50px;
+  left: 16px;
+  z-index: 4;
+  max-width: min(420px, calc(100vw - 32px));
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #e4e4e4;
+  font: 12px/1.5 Arial, sans-serif;
+}
+#creditsPanel ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+#creditsPanel a {
+  color: #ffb347;
+}
+
 /* Phones: keep the hourglass and the time-over popup on screen. (Last in the file so it wins.) */
 @media (max-width: 600px) {
   .container-glass {
@@ -274,5 +327,9 @@ body.loaded #loading {
   }
   .popup {
     left: 15%;
+  }
+  #controlsHint {
+    font-size: 11px;
+    bottom: 150px;
   }
 }

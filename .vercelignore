@@ -1,0 +1,2 @@
+# Local asset download cache (tools/build-assets.mjs); never deploy it
+/tools/.cache
