@@ -2,3 +2,5 @@
 config.env
 .vercel
 config.bat
+.env*
+/tools/.cache

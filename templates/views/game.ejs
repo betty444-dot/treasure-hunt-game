@@ -11,14 +11,25 @@
 <body>
 
   <!--Audio HTML-->
-  <audio controls loop autoplay>
-    <source src="game_music1.m4a" type="audio/mpeg">
+  <!-- Browsers block autoplay with sound, so main.js starts the music from the Start click. -->
+  <audio id="bgMusic" controls loop preload="none">
+    <source src="game_music1.m4a" type="audio/mp4">
     Your browser does not support the audio element.
   </audio>
+
+  <!-- The timer starts on the Start click, not on page load, so slow loading doesn't cost play time. -->
+  <div id="loading">
+    <div id="loadingText">Loading room… <span id="loadingProgress">0%</span></div>
+    <button id="startButton" type="button">Start</button>
+    <div id="startNote">3:00 on the clock · +2:00 for each new room you enter</div>
+  </div>
+
+  <div id="fade"></div>
 
   <!--Hourglass HTML start-->
   <div class="container-glass">
     <div class="glass"></div>
+    <div id="timeLeft">3:00</div>
     <div class="get-hourglass">
     <svg width="100px" height="100px" viewBox="0 0 14 18">
         <defs>
@@ -33,7 +44,7 @@
           <animate 
                  attributeName="d" 
                  dur="180s" 
-                 repeatCount="once"
+                 repeatCount="1" fill="freeze"
                  keyTimes="0;
                            .01;
                            .2;
@@ -64,7 +75,7 @@
                   <animate 
                  attributeName="fill" 
                  dur="180s" 
-                 repeatCount="once"
+                 repeatCount="1" fill="freeze"
                  keyTimes="0;
                            .5;
                            1"
@@ -87,15 +98,18 @@
 </div>
 
   <div id="container">
+    <div class="vignette"></div>
   </div>
-  <script src="js/lib/three.js">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
   </script>
-  <script src="js/lib/virtualjoystick.js">
-  </script>
-  <script src="js/panoram.js">
-  </script>
-  <script src="js/items.js">
-  </script>
+  <script type="module" src="js/game/main.js"></script>
 
   <script>
     //click sound JS
@@ -104,28 +118,9 @@
 
     bodies.forEach(body => {
       body.addEventListener("click", () => {
-        audio.play();
+        audio.play().catch(() => {});
       });
     });
-
-    //hourglass JS
-    var timeleft = 180;
-
-    var downloadTimer = setInterval(function(){
-    timeleft--;
-    document.getElementById("time").textContent = timeleft == 0 ? 'Done' : timeleft+' Seconds';
-    if(timeleft <= 0)
-        clearInterval(downloadTimer);
-    },1000);
-
-    setTimeout(() => {
-      // var popup = document.getElementById("myPopup");
-      var popupButton = document.getElementById("popupButton");
-      // popup.classList.toggle("show");
-      alert("Time Over!");
-      popupButton.classList.toggle("show");
-    }, 180000);
-
   </script>
  
 </body>

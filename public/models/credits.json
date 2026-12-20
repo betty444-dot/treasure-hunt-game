@@ -1,0 +1,982 @@
+[
+  {
+    "id": "wooden_table_02",
+    "kind": "model",
+    "name": "Wooden Table 02",
+    "authors": [
+      "Serhii Khromov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_table_02"
+  },
+  {
+    "id": "wooden_stool_02",
+    "kind": "model",
+    "name": "Wooden Stool 02",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_stool_02"
+  },
+  {
+    "id": "wooden_bookshelf_worn",
+    "kind": "model",
+    "name": "Wooden Bookshelf Worn",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_bookshelf_worn"
+  },
+  {
+    "id": "painted_wooden_bench",
+    "kind": "model",
+    "name": "Painted Wooden Bench",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/painted_wooden_bench"
+  },
+  {
+    "id": "throw_pillows_01",
+    "kind": "model",
+    "name": "Throw Pillows 01",
+    "authors": [
+      "Serhii Khromov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/throw_pillows_01"
+  },
+  {
+    "id": "spinning_wheel_01",
+    "kind": "model",
+    "name": "Spinning Wheel 01",
+    "authors": [
+      "Sofia Pahaoja"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/spinning_wheel_01"
+  },
+  {
+    "id": "treasure_chest",
+    "kind": "model",
+    "name": "Treasure Chest",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/treasure_chest"
+  },
+  {
+    "id": "wicker_basket_02",
+    "kind": "model",
+    "name": "Wicker Basket 02",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wicker_basket_02"
+  },
+  {
+    "id": "planter_pot_clay",
+    "kind": "model",
+    "name": "Planter Pot Clay",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/planter_pot_clay"
+  },
+  {
+    "id": "potted_plant_04",
+    "kind": "model",
+    "name": "Potted Plant 04",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/potted_plant_04"
+  },
+  {
+    "id": "wooden_lantern_01",
+    "kind": "model",
+    "name": "Wooden Lantern 01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_lantern_01"
+  },
+  {
+    "id": "carved_wooden_elephant",
+    "kind": "model",
+    "name": "Carved Wooden Elephant",
+    "authors": [
+      "Greg Zaal"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/carved_wooden_elephant"
+  },
+  {
+    "id": "lion_head",
+    "kind": "model",
+    "name": "Lion Head",
+    "authors": [
+      "Tina"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/lion_head"
+  },
+  {
+    "id": "sungka_board",
+    "kind": "model",
+    "name": "Sungka Board",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/sungka_board"
+  },
+  {
+    "id": "wooden_bowl_01",
+    "kind": "model",
+    "name": "Wooden Bowl 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_bowl_01"
+  },
+  {
+    "id": "ceramic_pot",
+    "kind": "model",
+    "name": "Ceramic Pot",
+    "authors": [
+      "Aron Łyczek"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/ceramic_pot"
+  },
+  {
+    "id": "brass_pot_01",
+    "kind": "model",
+    "name": "Brass Pot 01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_pot_01"
+  },
+  {
+    "id": "vintage_oil_lamp",
+    "kind": "model",
+    "name": "Vintage Oil Lamp",
+    "authors": [
+      "Monsta3D"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/vintage_oil_lamp"
+  },
+  {
+    "id": "wooden_candlestick",
+    "kind": "model",
+    "name": "Wooden Candlestick",
+    "authors": [
+      "Josh Dean"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_candlestick"
+  },
+  {
+    "id": "wooden_spoon",
+    "kind": "model",
+    "name": "Wooden Spoon",
+    "authors": [
+      "Ronnie Barter"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_spoon"
+  },
+  {
+    "id": "vintage_pocket_watch",
+    "kind": "model",
+    "name": "Vintage Pocket Watch",
+    "authors": [
+      "Tal Swicegood"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/vintage_pocket_watch"
+  },
+  {
+    "id": "wicker_basket_01",
+    "kind": "model",
+    "name": "Wicker Basket 01",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wicker_basket_01"
+  },
+  {
+    "id": "carved_wooden_plate",
+    "kind": "model",
+    "name": "Carved Wooden Plate",
+    "authors": [
+      "Jan Martens"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/carved_wooden_plate"
+  },
+  {
+    "id": "quiver_tree_02",
+    "kind": "model",
+    "name": "Quiver Tree 02",
+    "authors": [
+      "Dario Barresi",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/quiver_tree_02"
+  },
+  {
+    "id": "pachira_aquatica_01",
+    "kind": "model",
+    "name": "Pachira Aquatica 01",
+    "authors": [
+      "Rob Tuytel",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/pachira_aquatica_01"
+  },
+  {
+    "id": "calathea_orbifolia_01",
+    "kind": "model",
+    "name": "Calathea Orbifolia 01",
+    "authors": [
+      "Rob Tuytel",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/calathea_orbifolia_01"
+  },
+  {
+    "id": "anthurium_botany_01",
+    "kind": "model",
+    "name": "Anthurium Botany 01",
+    "authors": [
+      "Rob Tuytel",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/anthurium_botany_01"
+  },
+  {
+    "id": "fern_02",
+    "kind": "model",
+    "name": "Fern 02",
+    "authors": [
+      "Rob Tuytel",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/fern_02"
+  },
+  {
+    "id": "shrub_03",
+    "kind": "model",
+    "name": "Shrub 03",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/shrub_03"
+  },
+  {
+    "id": "flower_gazania",
+    "kind": "model",
+    "name": "Flower Gazania",
+    "authors": [
+      "James Ray Cock",
+      "Jenelle van Heerden"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/flower_gazania"
+  },
+  {
+    "id": "ceramic_vase_02",
+    "kind": "model",
+    "name": "Ceramic Vase 02",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/ceramic_vase_02"
+  },
+  {
+    "id": "metal_jug",
+    "kind": "model",
+    "name": "Metal Jug",
+    "authors": [
+      "Anzor Lezhava"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/metal_jug"
+  },
+  {
+    "id": "food_pomegranate_01",
+    "kind": "model",
+    "name": "Food Pomegranate 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/food_pomegranate_01"
+  },
+  {
+    "id": "ceramic_vase_03",
+    "kind": "model",
+    "name": "Ceramic Vase 03",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/ceramic_vase_03"
+  },
+  {
+    "id": "brass_vase_04",
+    "kind": "model",
+    "name": "Brass Vase 04",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_vase_04"
+  },
+  {
+    "id": "wooden_bowl_02",
+    "kind": "model",
+    "name": "Wooden Bowl 02",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wooden_bowl_02"
+  },
+  {
+    "id": "pot_enamel_01",
+    "kind": "model",
+    "name": "Pot Enamel 01",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/pot_enamel_01"
+  },
+  {
+    "id": "lambis_shell",
+    "kind": "model",
+    "name": "Lambis Shell",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/lambis_shell"
+  },
+  {
+    "id": "painted_wooden_sofa",
+    "kind": "model",
+    "name": "Painted Wooden Sofa",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/painted_wooden_sofa"
+  },
+  {
+    "id": "painted_wooden_table",
+    "kind": "model",
+    "name": "Painted Wooden Table",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/painted_wooden_table"
+  },
+  {
+    "id": "bananas",
+    "kind": "model",
+    "name": "Bananas",
+    "authors": [
+      "Alexander Shulha"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/bananas"
+  },
+  {
+    "id": "food_avocado_01",
+    "kind": "model",
+    "name": "Food Avocado 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/food_avocado_01"
+  },
+  {
+    "id": "food_ginger_01",
+    "kind": "model",
+    "name": "Food Ginger 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/food_ginger_01"
+  },
+  {
+    "id": "food_lime_01",
+    "kind": "model",
+    "name": "Food Lime 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/food_lime_01"
+  },
+  {
+    "id": "sungka_board_02",
+    "kind": "model",
+    "name": "Sungka Board 02",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/sungka_board_02"
+  },
+  {
+    "id": "brass_vase_01",
+    "kind": "model",
+    "name": "Brass Vase 01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_vase_01"
+  },
+  {
+    "id": "ceramic_vase_01",
+    "kind": "model",
+    "name": "Ceramic Vase 01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/ceramic_vase_01"
+  },
+  {
+    "id": "lantern_chandelier_01",
+    "kind": "model",
+    "name": "Lantern Chandelier 01",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/lantern_chandelier_01"
+  },
+  {
+    "id": "brass_diya_lantern",
+    "kind": "model",
+    "name": "Brass Diya Lantern",
+    "authors": [
+      "Bhargav Kubal"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_diya_lantern"
+  },
+  {
+    "id": "brass_pan_01",
+    "kind": "model",
+    "name": "Brass Pan 01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_pan_01"
+  },
+  {
+    "id": "antique_ceramic_vase_01",
+    "kind": "model",
+    "name": "Antique Ceramic Vase 01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/antique_ceramic_vase_01"
+  },
+  {
+    "id": "brass_vase_03",
+    "kind": "model",
+    "name": "Brass Vase 03",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_vase_03"
+  },
+  {
+    "id": "brass_pot_02",
+    "kind": "model",
+    "name": "Brass Pot 02",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_pot_02"
+  },
+  {
+    "id": "ceramic_vase_04",
+    "kind": "model",
+    "name": "Ceramic Vase 04",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/ceramic_vase_04"
+  },
+  {
+    "id": "food_lychee_01",
+    "kind": "model",
+    "name": "Food Lychee 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/food_lychee_01"
+  },
+  {
+    "id": "stone_wall_04",
+    "kind": "texture",
+    "name": "Stone Wall 04",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/stone_wall_04"
+  },
+  {
+    "id": "clay_floor_001",
+    "kind": "texture",
+    "name": "Clay Floor 001",
+    "authors": [
+      "Dimitrios Savva",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/clay_floor_001"
+  },
+  {
+    "id": "thatch_roof_angled",
+    "kind": "texture",
+    "name": "Thatch Roof Angled",
+    "authors": [
+      "Rob Tuytel",
+      "Dimitrios Savva"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/thatch_roof_angled"
+  },
+  {
+    "id": "rough_wood",
+    "kind": "texture",
+    "name": "Rough Wood",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/rough_wood"
+  },
+  {
+    "id": "wood_shutter",
+    "kind": "texture",
+    "name": "Wood Shutter",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/wood_shutter"
+  },
+  {
+    "id": "tatami_mat",
+    "kind": "texture",
+    "name": "Tatami Mat",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/tatami_mat"
+  },
+  {
+    "id": "patterned_clay_wall",
+    "kind": "texture",
+    "name": "Patterned Clay Wall",
+    "authors": [
+      "Dario Barresi",
+      "Dimitrios Savva",
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/patterned_clay_wall"
+  },
+  {
+    "id": "dirt_floor",
+    "kind": "texture",
+    "name": "Dirt Floor",
+    "authors": [
+      "eye-candy.xyz"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/dirt_floor"
+  },
+  {
+    "id": "terracotta_floor_tiles",
+    "kind": "texture",
+    "name": "Terracotta Floor Tiles",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/terracotta_floor_tiles"
+  },
+  {
+    "id": "clay_roof_tiles_02",
+    "kind": "texture",
+    "name": "Clay Roof Tiles 02",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/clay_roof_tiles_02"
+  },
+  {
+    "id": "bark_brown_02",
+    "kind": "texture",
+    "name": "Bark Brown 02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/bark_brown_02"
+  },
+  {
+    "id": "clay_plaster",
+    "kind": "texture",
+    "name": "Clay Plaster",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/clay_plaster"
+  },
+  {
+    "id": "dark_wooden_planks",
+    "kind": "texture",
+    "name": "Dark Wooden Planks",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/dark_wooden_planks"
+  },
+  {
+    "id": "plaster_stone_wall_01",
+    "kind": "texture",
+    "name": "Plaster Stone Wall 01",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/plaster_stone_wall_01"
+  },
+  {
+    "id": "forest_leaves_02",
+    "kind": "texture",
+    "name": "Forest Leaves 02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/forest_leaves_02"
+  },
+  {
+    "id": "dikhololo_sunset",
+    "kind": "hdri",
+    "name": "Dikhololo Sunset",
+    "authors": [
+      "Greg Zaal"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/dikhololo_sunset"
+  },
+  {
+    "id": "Leaf001",
+    "kind": "texture",
+    "name": "Leaf 001",
+    "authors": [],
+    "source": "ambientCG",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://ambientcg.com/a/Leaf001"
+  },
+  {
+    "id": "Leaf003",
+    "kind": "texture",
+    "name": "Leaf 003",
+    "authors": [],
+    "source": "ambientCG",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://ambientcg.com/a/Leaf003"
+  },
+  {
+    "id": "zeer",
+    "kind": "model",
+    "name": "Traditional Sudanese Zeer",
+    "authors": [
+      "alaaeldeen"
+    ],
+    "authorUrl": "https://sketchfab.com/alaaeldeen_23",
+    "source": "Sketchfab",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sketchfab.com/3d-models/traditional-sudanese-zeer-e62aa0ceb56c40d093eb4290bec3f0f3",
+    "changes": "Re-compressed, resized, simplified and re-positioned."
+  },
+  {
+    "id": "calabash_bowl",
+    "kind": "model",
+    "name": "Calabash bowl",
+    "authors": [
+      "Camille Dupuis"
+    ],
+    "authorUrl": "https://sketchfab.com/cwdupuis",
+    "source": "Sketchfab",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sketchfab.com/3d-models/calabash-bowl-ad4033f1e47b4337acb801203a686ba8",
+    "changes": "Re-compressed, resized, simplified, materials converted to lit metal/roughness and re-positioned."
+  },
+  {
+    "id": "sifting_basket",
+    "kind": "model",
+    "name": "1915.464 Sifting Basket",
+    "authors": [
+      "Cleveland Museum of Art"
+    ],
+    "authorUrl": "https://sketchfab.com/clevelandart",
+    "source": "Sketchfab",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://sketchfab.com/3d-models/1915464-sifting-basket-6413c1987cbc4805a73201d5e4b9d7af",
+    "changes": "Re-compressed, resized, simplified, materials converted to lit metal/roughness and re-positioned."
+  },
+  {
+    "id": "marmite",
+    "kind": "model",
+    "name": "Marmite de Cuisine Traditionnel 3D - Low Poly",
+    "authors": [
+      "KidBi-Gaming"
+    ],
+    "authorUrl": "https://sketchfab.com/KidBi-Gaming",
+    "source": "Sketchfab",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sketchfab.com/3d-models/marmite-de-cuisine-traditionnel-3d-low-poly-9c021e8a2faa426d8a70871dbd220737",
+    "changes": "Re-compressed, resized, materials converted to lit metal/roughness and re-positioned."
+  },
+  {
+    "id": "djembe",
+    "kind": "model",
+    "name": "Djembe ( African Instrument )",
+    "authors": [
+      "tykrastagames"
+    ],
+    "authorUrl": "https://sketchfab.com/tykrastagames",
+    "source": "Sketchfab",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sketchfab.com/3d-models/djembe-african-instrument-c05369adb63b41968de1cb242c22e51d",
+    "changes": "Re-compressed, resized and re-positioned."
+  },
+  {
+    "id": "djembe_scan",
+    "kind": "model",
+    "name": "Djembé - African drum - Scan",
+    "authors": [
+      "Larry3d"
+    ],
+    "authorUrl": "https://sketchfab.com/larry3d",
+    "source": "Sketchfab",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sketchfab.com/3d-models/djembe-african-drum-scan-6db07a048621443992a8048dd62c026f",
+    "changes": "Re-compressed, resized, simplified and re-positioned."
+  },
+  {
+    "id": "kora",
+    "kind": "model",
+    "name": "Kora ( African Instrument )",
+    "authors": [
+      "tykrastagames"
+    ],
+    "authorUrl": "https://sketchfab.com/tykrastagames",
+    "source": "Sketchfab",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://sketchfab.com/3d-models/kora-african-instrument-a2547ed2f1844791b8da415afa89725d",
+    "changes": "Re-compressed, resized and re-positioned."
+  }
+]

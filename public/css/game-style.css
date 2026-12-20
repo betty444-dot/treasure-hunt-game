@@ -1,3 +1,7 @@
+html {
+  overflow: hidden;             /* stop off-screen popup parts from widening the page on phones */
+}
+
 body {
   background-color: #000000;
   margin: 0px;
@@ -49,10 +53,11 @@ audio{
 .container-glass {
 	position: absolute;
   top: 8%;
-  left: 90%;
+  right: 10px;                  /* left: 90% overflows the page on phones */
   height: 150px;
   width: 150px;
 }
+
 
 .txt-center {
 	text-align: center;
@@ -164,3 +169,267 @@ audio{
 }
 
 
+
+#container canvas {
+  display: block;
+  touch-action: none;           /* let drag/pinch reach the game instead of scrolling the page */
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+body.ready #container canvas {
+  opacity: 1;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #e2cba5;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  z-index: 6;
+  transition: opacity 0.8s ease, background-color 0.8s ease;
+}
+body.ready #loading {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+body.ready #loadingText {
+  display: none;
+}
+#startButton {
+  position: static;
+  display: none;
+  padding: 12px 42px;
+  border: 1px solid #e2cba5;
+  border-radius: 28px;
+  background: rgba(30, 18, 8, 0.75);
+  color: #ffe0b0;
+  font: bold 20px Arial, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+#startButton:hover,
+#startButton:focus-visible {
+  background: rgba(120, 60, 20, 0.85);
+  outline: none;
+}
+#startNote {
+  display: none;
+  font-size: 13px;
+  color: #cdb89a;
+}
+body.ready #startButton,
+body.ready #startNote {
+  display: block;
+}
+body.playing #loading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.container-glass {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+body.playing .container-glass {
+  opacity: 1;
+}
+#timeLeft {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  text-align: center;
+  color: #ffe0b0;
+  font: bold 15px Arial, sans-serif;
+  text-shadow: 0 1px 3px #000;
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #e2cba5;
+  font: 16px Arial, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#fade.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#toast {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffe0b0;
+  font: 16px Arial, sans-serif;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#toast.show {
+  opacity: 1;
+}
+
+/* Hides the flat look at the picture edges. */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.container-glass,
+.popup {
+  z-index: 2;
+}
+
+#scoreDisplay {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 3;
+  color: #fff;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+}
+
+#containerItems {
+  position: absolute;
+  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  padding: 5px 5px 5px 0;
+  color: #e4e4e4;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+#containerItems .item-entry {
+  display: inline-block;
+  padding: 3px 10px;
+  transition: color 0.4s ease;
+}
+#containerItems .item-entry.found {
+  text-decoration: line-through;
+  color: #936868;
+}
+#roomProgress {
+  font-size: 11px;
+  color: #b9a588;
+  letter-spacing: 0.04em;
+}
+#roomProgress span {
+  padding: 0 8px;
+}
+#roomProgress span.current {
+  color: #ffe0b0;
+}
+
+#submitScoreButton {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 10px;
+  background-color: #01fe87;
+  color: #000;
+  border: none;
+  cursor: pointer;
+}
+
+#controlsHint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #e2cba5;
+  font: 14px Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+#controlsHint.hidden {
+  opacity: 0;
+}
+
+#creditsButton {
+  bottom: 16px;
+  left: 16px;
+  z-index: 4;
+  padding: 4px 10px;
+  border: 1px solid rgba(226, 203, 165, 0.5);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #e2cba5;
+  font: 12px Arial, sans-serif;
+  cursor: pointer;
+}
+#creditsPanel {
+  position: absolute;
+  bottom: 50px;
+  left: 16px;
+  z-index: 4;
+  max-width: min(420px, calc(100vw - 32px));
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #e4e4e4;
+  font: 12px/1.5 Arial, sans-serif;
+}
+#creditsPanel ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+#creditsPanel a {
+  color: #ffb347;
+}
+
+/* Phones. Keep this last so it overrides the rules above. */
+@media (max-width: 600px) {
+  .container-glass {
+    top: auto;
+    bottom: 50px;
+    height: 90px;
+    width: 90px;
+  }
+  #containerItems {
+    font-size: 12px;
+  }
+  .popup {
+    left: 15%;
+  }
+  #controlsHint {
+    font-size: 11px;
+    bottom: 150px;
+  }
+}
