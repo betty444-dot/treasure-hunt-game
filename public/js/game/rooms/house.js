@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { applyBoxUV, surfaceMaterial, mesh } from '../materials.js';
+import { applyBoxUV, surfaceMaterial, stoneWallMaterial, mesh, kenteTexture, clothMaterial } from '../materials.js';
 import { createLightShaft, createDust, flicker, glowSprite } from '../effects.js';
 
 // The starting room: a thatched house. Units are meters.
@@ -25,7 +25,7 @@ function buildShell(loader, maxAnisotropy) {
   const group = new THREE.Group();
   group.name = 'room';
 
-  const plaster = surfaceMaterial(loader, 'patterned_clay_plaster', maxAnisotropy);
+  const stone = stoneWallMaterial(loader, maxAnisotropy);
   const floorMat = surfaceMaterial(loader, 'clay_floor_001', maxAnisotropy);
   const thatch = surfaceMaterial(loader, 'thatch_roof_angled', maxAnisotropy);
   const wood = surfaceMaterial(loader, 'rough_wood', maxAnisotropy);
@@ -46,13 +46,13 @@ function buildShell(loader, maxAnisotropy) {
   const hole = new THREE.Path();
   hole.moveTo(WINDOW.x0, WINDOW.y0); hole.lineTo(WINDOW.x1, WINDOW.y0); hole.lineTo(WINDOW.x1, WINDOW.y1); hole.lineTo(WINDOW.x0, WINDOW.y1); hole.closePath();
   back.holes.push(hole);
-  const backWall = mesh(wallGeometry(back, 2), plaster, { name: 'wall' });
+  const backWall = mesh(wallGeometry(back, 2), stone, { name: 'wall' });
   backWall.position.z = -D - T;
   group.add(backWall);
 
   const front = new THREE.Shape();
   front.moveTo(-W - T, 0); front.lineTo(W + T, 0); front.lineTo(W + T, H); front.lineTo(-W - T, H); front.closePath();
-  const frontWall = mesh(wallGeometry(front, 2), plaster, { name: 'wall' });
+  const frontWall = mesh(wallGeometry(front, 2), stone, { name: 'wall' });
   frontWall.position.z = D;
   group.add(frontWall);
 
@@ -62,11 +62,11 @@ function buildShell(loader, maxAnisotropy) {
     s.moveTo(-D - T, 0); s.lineTo(D + T, 0); s.lineTo(D + T, H - 0.01); s.lineTo(D, H); s.lineTo(0, R + 0.15); s.lineTo(-D, H); s.lineTo(-D - T, H - 0.01); s.closePath();
     return s;
   };
-  const left = mesh(wallGeometry(gable(), 2), plaster, { name: 'wall' });
+  const left = mesh(wallGeometry(gable(), 2), stone, { name: 'wall' });
   left.rotation.y = -Math.PI / 2; // local x -> world z, extrusion -> world -x
   left.position.x = -W;
   group.add(left);
-  const right = mesh(wallGeometry(gable(), 2), plaster, { name: 'wall' });
+  const right = mesh(wallGeometry(gable(), 2), stone, { name: 'wall' });
   right.rotation.y = Math.PI / 2; // extrusion -> world +x
   right.position.x = W;
   group.add(right);
@@ -152,6 +152,11 @@ function buildShell(loader, maxAnisotropy) {
   outside.name = 'outside';
   group.add(outside);
 
+  const hanging = mesh(new THREE.PlaneGeometry(0.8, 1.1), clothMaterial(kenteTexture(21)), { cast: false, name: 'hanging' });
+  hanging.rotation.y = Math.PI / 2;
+  hanging.position.set(-W + 0.015, 1.5, -0.55);
+  group.add(hanging);
+
   return group;
 }
 
@@ -182,6 +187,20 @@ const PROPS = [
   { key: 'watch', id: 'vintage_pocket_watch', on: 'stool2', x: 1.25, z: 0.45, rotY: 0.6, tilt: [-Math.PI / 2, 0, 0], find: 'Pocket watch' },
   { key: 'smallBasket', id: 'wicker_basket_01', x: 0.35, z: -0.95, rotY: 0.3, find: 'Small basket' },
   { key: 'plate', id: 'carved_wooden_plate', on: 'shelf', from: 0.75, x: 1.6, z: -2.2, rotY: 0, tilt: [1.25, 0, 0], scale: 0.85, find: 'Carved plate' },
+  // Decor, kept clear of the items. No decor repeats this room's item models, so nothing looks collectable that isn't.
+  { key: 'pachira', id: 'pachira_aquatica_01', x: 0.3, z: -2.1, rotY: 0 },
+  { key: 'sillPot', id: 'planter_pot_clay', x: -0.72, y: 0.95, z: -2.64, rotY: 0 },
+  { key: 'sillFlowers', id: 'anthurium_botany_01', on: 'sillPot', sink: 0.03, x: -0.72, z: -2.64, rotY: 0.5, scale: 0.3, shadow: false },
+  { key: 'fruitDish', id: 'brass_pot_02', on: 'table', x: 0.45, z: -0.95, rotY: 0.2 },
+  { key: 'pomegranate', id: 'food_pomegranate_01', on: 'fruitDish', sink: 0.05, x: 0.4, z: -0.97, rotY: 0.4 },
+  { key: 'avocado', id: 'food_avocado_01', on: 'fruitDish', sink: 0.05, x: 0.53, z: -0.9, rotY: 1.1, tilt: [0, 0, 1.3] },
+  { key: 'lime1', id: 'food_lime_01', on: 'fruitDish', sink: 0.05, x: 0.34, z: -0.87, rotY: 0 },
+  { key: 'lime2', id: 'food_lime_01', on: 'fruitDish', sink: 0.05, x: 0.55, z: -1.03, rotY: 2 },
+  { key: 'shelfVase', id: 'ceramic_vase_04', on: 'shelf', from: 2.3, x: 2.25, z: -2.2, rotY: 0 },
+  { key: 'shelfFlowers', id: 'flower_gazania', on: 'shelfVase', sink: 0.03, x: 2.25, z: -2.2, rotY: 0.7, scale: 0.4, shadow: false },
+  { key: 'shelfBrass', id: 'brass_pot_02', on: 'shelf', from: 1.0, x: 2.0, z: -2.2, rotY: 0, scale: 0.8 },
+  { key: 'shelfBowl', id: 'wooden_bowl_02', on: 'shelf', from: 1.6, x: 1.55, z: -2.2, rotY: 0 },
+  { key: 'shelfFruit', id: 'food_pomegranate_01', on: 'shelfBowl', x: 1.55, z: -2.2, rotY: 1.7 },
 ];
 
 export default {
@@ -200,7 +219,8 @@ export default {
     const shell = buildShell(loaders.texture, maxAnisotropy);
     group.add(shell);
 
-    group.add(new THREE.HemisphereLight(0xffe2c0, 0x2e2115, 0.8));
+    // Near-neutral fill; a warm fill turned the grey stone brown.
+    group.add(new THREE.HemisphereLight(0xece6de, 0x26221f, 0.85));
 
     // The only shadow-casting light.
     const windowCenter = new THREE.Vector3((WINDOW.x0 + WINDOW.x1) / 2, (WINDOW.y0 + WINDOW.y1) / 2, -ROOM.halfDepth);
@@ -249,7 +269,7 @@ export default {
       doors: [{ to: 'courtyard', x: 2.75, z: (DOOR.z0 + DOOR.z1) / 2, r: 0.3 }],
       ambience: {
         background: new THREE.Color(0x0b0806),
-        fog: new THREE.FogExp2(0x1c140d, 0.045),
+        fog: new THREE.FogExp2(0x171615, 0.045),
         exposure: 1.2,
         // Reflections are captured from the built room at this point.
         environment: { capture: new THREE.Vector3(0, 1.5, 0) },

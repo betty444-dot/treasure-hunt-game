@@ -570,16 +570,112 @@
     "url": "https://polyhaven.com/a/ceramic_vase_01"
   },
   {
-    "id": "patterned_clay_plaster",
+    "id": "lantern_chandelier_01",
+    "kind": "model",
+    "name": "Lantern Chandelier 01",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/lantern_chandelier_01"
+  },
+  {
+    "id": "brass_diya_lantern",
+    "kind": "model",
+    "name": "Brass Diya Lantern",
+    "authors": [
+      "Bhargav Kubal"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_diya_lantern"
+  },
+  {
+    "id": "brass_pan_01",
+    "kind": "model",
+    "name": "Brass Pan 01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_pan_01"
+  },
+  {
+    "id": "antique_ceramic_vase_01",
+    "kind": "model",
+    "name": "Antique Ceramic Vase 01",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/antique_ceramic_vase_01"
+  },
+  {
+    "id": "brass_vase_03",
+    "kind": "model",
+    "name": "Brass Vase 03",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_vase_03"
+  },
+  {
+    "id": "brass_pot_02",
+    "kind": "model",
+    "name": "Brass Pot 02",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/brass_pot_02"
+  },
+  {
+    "id": "ceramic_vase_04",
+    "kind": "model",
+    "name": "Ceramic Vase 04",
+    "authors": [
+      "James Ray Cock"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/ceramic_vase_04"
+  },
+  {
+    "id": "food_lychee_01",
+    "kind": "model",
+    "name": "Food Lychee 01",
+    "authors": [
+      "Oliver Harries"
+    ],
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://polyhaven.com/a/food_lychee_01"
+  },
+  {
+    "id": "stone_wall_04",
     "kind": "texture",
-    "name": "Patterned Clay Plaster",
+    "name": "Stone Wall 04",
     "authors": [
       "Amal Kumar"
     ],
     "source": "Poly Haven",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "url": "https://polyhaven.com/a/patterned_clay_plaster"
+    "url": "https://polyhaven.com/a/stone_wall_04"
   },
   {
     "id": "clay_floor_001",

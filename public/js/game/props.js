@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 // Places a room's prop table (models/<id>.glb, meters, floor at y = 0).
 // on: key of the prop to rest on, found by a ray cast down. from: ray start height, to reach a lower shelf.
+// sink: with `on`, rest this far below the support's top instead (flowers in a vase, fruit in a basket).
 // tilt: rotation of the model inside its pivot. find: item label; marks the prop as collectable.
 
 const down = new THREE.Vector3(0, -1, 0);
@@ -48,7 +49,9 @@ export async function loadProps(defs, gltfLoader, parent) {
     if (def.on) {
       const support = placed.get(def.on);
       support.updateWorldMatrix(true, true);
-      y = surfaceHeight(support, def.x, def.z, def.from);
+      y = def.sink !== undefined
+        ? new THREE.Box3().setFromObject(support).max.y - def.sink
+        : surfaceHeight(support, def.x, def.z, def.from);
     }
     pivot.position.set(def.x, y + lift, def.z);
     pivot.userData = { def, findName: def.find ?? null, onFloor: !def.on && def.y === undefined };

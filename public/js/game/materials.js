@@ -44,6 +44,11 @@ export function surfaceMaterial(loader, id, maxAnisotropy, extra = {}) {
   });
 }
 
+// Shared by the House and Hall. The tint takes the warm texture (linear mean 0.175, 0.151, 0.130) to a cool dark grey.
+export function stoneWallMaterial(loader, maxAnisotropy) {
+  return surfaceMaterial(loader, 'stone_wall_04', maxAnisotropy, { color: 0xb4c6de });
+}
+
 export function mesh(geometry, material, { cast = true, receive = true, name } = {}) {
   const m = new THREE.Mesh(geometry, material);
   m.castShadow = cast;
@@ -177,4 +182,75 @@ export function mudclothTexture(seed = 2, size = 256, { ground = '#3b2418', ink 
 
 export function clothMaterial(texture, extra = {}) {
   return new THREE.MeshStandardMaterial({ map: texture, roughness: 0.92, metalness: 0, side: THREE.DoubleSide, ...extra });
+}
+
+// Coiled-grass basketry in colored bands, after Ethiopian mesob baskets. Rows run around the basket (u).
+export function mesobTexture(seed = 1, size = 256) {
+  const rand = random(seed);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#d6b36a';
+  ctx.fillRect(0, 0, size, size);
+  const colors = ['#a8322a', '#2f6b3a', '#5b2d5e', '#e0b03a', '#1c1c1c'];
+  const band = size / 8;
+  for (let b = 1; b < 8; b += 2) {
+    const y = b * band;
+    ctx.fillStyle = colors[(b + seed) % colors.length];
+    if (b % 4 === 1) {
+      ctx.fillRect(0, y + band * 0.3, size, band * 0.4);
+    } else {
+      // triangles pointing up and down, the classic mesob band
+      const n = 8, w = size / n;
+      for (let k = 0; k < n; k++) {
+        ctx.beginPath();
+        ctx.moveTo(k * w, y + band); ctx.lineTo(k * w + w / 2, y); ctx.lineTo(k * w + w, y + band);
+        ctx.fill();
+      }
+    }
+  }
+  // coil ridges: a slightly darker line every few pixels
+  ctx.fillStyle = 'rgba(60,40,10,0.18)';
+  for (let y = 0; y < size; y += 4) ctx.fillRect(0, y, size, 1);
+  weaveNoise(ctx, size, rand, 0.1);
+  return canvasTexture(c);
+}
+
+// Carved geometric relief (nested diamonds in a zig-zag border): a color map with shaded grooves and a matching normal map.
+export function reliefTextures(size = 256, { color = [196, 122, 76], depth = 6 } = {}) {
+  const tri = (t) => Math.abs((((t % 1) + 1) % 1) * 2 - 1); // triangle wave: sloped cuts, as with a chisel
+  const height = (x, y) => {
+    const u = (((x % size) + size) % size) / size, v = (((y % size) + size) % size) / size;
+    const border = Math.min(u, v, 1 - u, 1 - v);
+    if (border < 0.1) return tri((u + v) * 6) * Math.min(1, (0.1 - border) * 40);
+    return tri((Math.abs(u - 0.5) + Math.abs(v - 0.5)) * 5);
+  };
+  const normal = new Uint8Array(size * size * 4);
+  const albedo = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = (height(x + 1, y) - height(x - 1, y)) * depth;
+      const dy = (height(x, y + 1) - height(x, y - 1)) * depth;
+      const len = Math.hypot(dx, dy, 1);
+      const i = (y * size + x) * 4;
+      normal[i] = (-dx / len * 0.5 + 0.5) * 255;
+      normal[i + 1] = (dy / len * 0.5 + 0.5) * 255;
+      normal[i + 2] = (1 / len * 0.5 + 0.5) * 255;
+      normal[i + 3] = 255;
+      const shade = 0.55 + 0.45 * height(x, y); // grooves collect dirt
+      for (let k = 0; k < 3; k++) albedo[i + k] = color[k] * shade;
+      albedo[i + 3] = 255;
+    }
+  }
+  const texture = (data, srgb) => {
+    const t = new THREE.DataTexture(data, size, size);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    t.needsUpdate = true;
+    return t;
+  };
+  return { map: texture(albedo, true), normalMap: texture(normal, false) };
 }

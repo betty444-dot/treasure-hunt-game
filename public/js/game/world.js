@@ -9,6 +9,7 @@ export const ROOM_MODULES = {
   house: () => import('./rooms/house.js'),
   courtyard: () => import('./rooms/courtyard.js'),
   veranda: () => import('./rooms/veranda.js'),
+  hall: () => import('./rooms/hall.js'),
 };
 
 export function createWorld({ renderer, scene, camera, controls, hud, interaction, timer, isTouch, onAllFound }) {

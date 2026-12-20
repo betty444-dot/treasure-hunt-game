@@ -200,6 +200,17 @@ const PROPS = [
   { key: 'brassVase', id: 'brass_vase_01', x: -3.05, z: -1.35, rotY: 0.3, find: 'Tall brass vase' },
   { key: 'ceramicVase', id: 'ceramic_vase_01', x: 1.3, z: -2.25, rotY: 0, find: 'White vase' },
   { key: 'lime', id: 'food_lime_01', x: W - 0.07, y: RAIL_H + 0.035, z: 1.6, rotY: 0, find: 'Lime' },
+  // Decor; no repeats of this room's item models.
+  { key: 'sofaPillows', id: 'throw_pillows_01', on: 'sofa', x: -1.55, z: -2.05, rotY: 0, scale: 0.8 },
+  { key: 'flowerPot', id: 'planter_pot_clay', x: -0.1, z: 2.1, rotY: 0.6, scale: 1.8 },
+  { key: 'anthurium', id: 'anthurium_botany_01', on: 'flowerPot', sink: 0.05, x: -0.1, z: 2.1, rotY: 2.2, scale: 0.5, shadow: false },
+  { key: 'fruitDish', id: 'brass_pot_02', x: 1.0, z: 0.95, rotY: 0.3 },
+  { key: 'pomegranate1', id: 'food_pomegranate_01', on: 'fruitDish', sink: 0.05, x: 0.95, z: 0.95, rotY: 0.2 },
+  { key: 'pomegranate2', id: 'food_pomegranate_01', on: 'fruitDish', sink: 0.05, x: 1.07, z: 1.01, rotY: 1.9 },
+  { key: 'lychee1', id: 'food_lychee_01', on: 'fruitDish', sink: 0.05, x: 1.04, z: 0.87, rotY: 0 },
+  { key: 'lychee2', id: 'food_lychee_01', on: 'fruitDish', sink: 0.05, x: 1.10, z: 0.92, rotY: 1 },
+  { key: 'lychee3', id: 'food_lychee_01', on: 'fruitDish', sink: 0.05, x: 0.90, z: 1.04, rotY: 2 },
+  { key: 'lychee4', id: 'food_lychee_01', on: 'fruitDish', sink: 0.05, x: 0.98, z: 1.06, rotY: 3 },
 ];
 
 export default {

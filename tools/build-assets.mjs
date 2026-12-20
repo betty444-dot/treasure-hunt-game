@@ -30,7 +30,7 @@ export const MODELS = [
   { id: 'wicker_basket_02', size: 512 },
   { id: 'planter_pot_clay', size: 512 },
   { id: 'potted_plant_04', size: 512 },
-  { id: 'wooden_lantern_01', size: 512 },
+  { id: 'wooden_lantern_01', size: 256 },
   // House: hidden items
   { id: 'carved_wooden_elephant', size: 256 },
   { id: 'lion_head', size: 256 },
@@ -57,7 +57,7 @@ export const MODELS = [
   { id: 'ceramic_vase_02', size: 512 },
   // Courtyard: hidden items
   { id: 'metal_jug', size: 256 },
-  { id: 'food_pomegranate_01', size: 256 },
+  { id: 'food_pomegranate_01', size: 256, simplify: 0.3 },
   { id: 'ceramic_vase_03', size: 256 },
   { id: 'brass_vase_04', size: 256 },
   { id: 'wooden_bowl_02', size: 256 },
@@ -69,19 +69,32 @@ export const MODELS = [
   { id: 'painted_wooden_table', size: 512 },
   // Veranda: hidden items
   { id: 'bananas', size: 256, simplify: 0.25, variant: '_bunch$' },
-  { id: 'food_avocado_01', size: 256 },
+  { id: 'food_avocado_01', size: 256, simplify: 0.3 },
   { id: 'food_ginger_01', size: 256 },
-  { id: 'food_lime_01', size: 256 },
+  { id: 'food_lime_01', size: 256, simplify: 0.3 },
   { id: 'sungka_board_02', size: 512, simplify: 0.3 },
   { id: 'brass_vase_01', size: 256, simplify: 0.5 },
   { id: 'ceramic_vase_01', size: 256 },
+
+  // Hall: decor
+  { id: 'lantern_chandelier_01', size: 512 },
+  // Hall: hidden items
+  { id: 'brass_diya_lantern', size: 256, simplify: 0.5 },
+  { id: 'brass_pan_01', size: 256 },
+  { id: 'antique_ceramic_vase_01', size: 256 },
+  { id: 'brass_vase_03', size: 256 },
+
+  // Decor shared by all rooms
+  { id: 'brass_pot_02', size: 256 },
+  { id: 'ceramic_vase_04', size: 256 },
+  { id: 'food_lychee_01', size: 256, simplify: 0.3 },
 ];
 
 // Sketchfab needs a login, so these are downloaded by hand into tools/.cache/sketchfab/.
 // Title, author and license are read from the file; `height` or `length` (longest side) is the real size in meters.
 export const SKETCHFAB = [
   // Courtyard: hidden items
-  { id: 'zeer', file: 'traditional_sudanese_zeer.glb', size: 512, simplify: 0.3, height: 0.55 },
+  { id: 'zeer', file: 'traditional_sudanese_zeer.glb', size: 256, simplify: 0.3, height: 0.55 },
   { id: 'calabash_bowl', file: 'calabash_bowl.glb', size: 256, simplify: 0.15, height: 0.16 },
   { id: 'sifting_basket', file: '1915.464_sifting_basket.glb', size: 512, simplify: 0.08, length: 0.45, opaque: true },
   { id: 'marmite', file: 'marmite_de_cuisine_traditionnel_3d_-_low_poly.glb', size: 256, length: 0.4 },
@@ -98,10 +111,10 @@ const SKETCHFAB_LICENSES = {
 
 // arm = R AO, G roughness, B metalness. `detail` is a smaller normal/ARM size (1024² ≈ 5.6 MB of GPU memory, 512² ≈ 1.4 MB).
 export const SURFACES = [
-  // House
-  { id: 'patterned_clay_plaster', size: 1024 },
-  { id: 'clay_floor_001', size: 1024 },
-  { id: 'thatch_roof_angled', size: 1024 },
+  // House and Hall
+  { id: 'stone_wall_04', size: 1024, detail: 512 },
+  { id: 'clay_floor_001', size: 1024, detail: 512 },
+  { id: 'thatch_roof_angled', size: 1024, detail: 512 },
   { id: 'rough_wood', size: 512 },
   { id: 'wood_shutter', size: 512 },
   { id: 'tatami_mat', size: 512 },
@@ -178,6 +191,19 @@ function pickVariant(source, pattern) {
   return out;
 }
 
+// Transmission renders the scene an extra time per frame, and three.js leaks a render target for it on every PMREM capture.
+function stripTransmission(source) {
+  const gltf = JSON.parse(readFileSync(source, 'utf8'));
+  if (!gltf.extensionsUsed?.includes('KHR_materials_transmission')) return source;
+  for (const m of gltf.materials ?? []) delete m.extensions?.KHR_materials_transmission;
+  const keep = (list) => list?.filter((e) => e !== 'KHR_materials_transmission');
+  gltf.extensionsUsed = keep(gltf.extensionsUsed);
+  if (gltf.extensionsRequired) gltf.extensionsRequired = keep(gltf.extensionsRequired);
+  const out = source.replace(/\.gltf$/, '.blended.gltf');
+  writeFileSync(out, JSON.stringify(gltf));
+  return out;
+}
+
 async function buildModel({ id, size, simplify, variant }) {
   const out = join(MODELS_OUT, `${id}.glb`);
   if (upToDate(out)) return console.log(`model    ${id.padEnd(24)} ${kb(out)} (cached)`);
@@ -189,7 +215,7 @@ async function buildModel({ id, size, simplify, variant }) {
   for (const [relPath, file] of Object.entries(gltf.include)) {
     await download(file.url, join(dir, relPath));
   }
-  const input = variant ? pickVariant(source, variant) : source;
+  const input = stripTransmission(variant ? pickVariant(source, variant) : source);
   npx([
     ...GLTF_TRANSFORM, 'optimize', input, out,
     '--compress', 'meshopt',

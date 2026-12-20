@@ -43,7 +43,8 @@ function archPath(x0, x1, y0, top) {
 
 function buildArchitecture(loader, aniso) {
   const group = new THREE.Group();
-  const wallMat = surfaceMaterial(loader, 'patterned_clay_wall', aniso, { color: 0xffe2c8 });
+  // Linear tints above 1 lift the orange clay to a light grey-beige (target ≈ 0.22, 0.21, 0.17).
+  const wallMat = surfaceMaterial(loader, 'patterned_clay_wall', aniso, { color: new THREE.Color(1.18, 2.33, 3.6) });
   const ground = surfaceMaterial(loader, 'dirt_floor', aniso, { color: 0xe8c9a4 });
   const tiles = surfaceMaterial(loader, 'terracotta_floor_tiles', aniso);
   const roofTiles = surfaceMaterial(loader, 'clay_roof_tiles_02', aniso);
@@ -90,7 +91,8 @@ function buildArchitecture(loader, aniso) {
   group.add(eastWall);
 
   // Wall caps catch the low sun and draw a crisp line against the sky.
-  const capMat = plaster;
+  const capMat = plaster.clone();
+  capMat.color.setRGB(1.3, 2.04, 3.7);
   for (const [w, d, x, z] of [
     [2 * W + 2 * T + 0.1, T + 0.1, 0, -D - T / 2],
     [T + 0.1, 2 * D + 2 * T, -W - T / 2, 0],
@@ -307,6 +309,13 @@ const PROPS = [
   { key: 'cookingPot', id: 'marmite', x: 3.35, z: -2.0, rotY: 0.3, find: 'Cooking pot' },
   { key: 'calabash', id: 'calabash_bowl', x: -4.05, z: 3.55, rotY: 0, find: 'Calabash bowl' },
   { key: 'siftingBasket', id: 'sifting_basket', x: 3.9, z: 3.6, rotY: 1.3, find: 'Sifting basket' },
+  // Decor; no repeats of this room's item models.
+  { key: 'fruitBasket', id: 'wicker_basket_02', x: 0.75, z: -0.75, rotY: 0 },
+  { key: 'bananas', id: 'bananas', on: 'fruitBasket', sink: 0.1, x: 0.78, z: -0.79, rotY: 0.4 },
+  { key: 'avocado', id: 'food_avocado_01', on: 'fruitBasket', sink: 0.08, x: 0.9, z: -0.71, rotY: 0.8 },
+  { key: 'lime1', id: 'food_lime_01', on: 'fruitBasket', sink: 0.06, x: 0.7, z: -0.69, rotY: 0 },
+  { key: 'lime2', id: 'food_lime_01', on: 'fruitBasket', sink: 0.06, x: 0.87, z: -0.84, rotY: 1.5 },
+  { key: 'vaseFlowers', id: 'flower_gazania', on: 'bigVase', sink: 0.05, x: -2.25, z: 3.6, rotY: 1.2, scale: 0.45, shadow: false },
 ];
 
 export default {
@@ -317,6 +326,7 @@ export default {
     start: { x: -3.65, z: 0.15, lookAt: [1.5, 1.9, -1.4] },
     house: { x: -3.65, z: 0.15, lookAt: [1.5, 1.9, -1.4] }, // through the west door, looking into the yard
     veranda: { x: 3.65, z: 1.4, lookAt: [-2.2, 1.8, -1.6] },
+    hall: { x: (HALL_ARCH.x0 + HALL_ARCH.x1) / 2, z: -D + 0.6, lookAt: [-0.5, 1.5, 2] },
   },
 
   async build({ loaders, isTouch, maxAnisotropy, loadProps }) {
@@ -339,7 +349,7 @@ export default {
     sun.shadow.radius = 4;
     group.add(sun, sun.target);
     // Keeps the shade readable and blue.
-    group.add(new THREE.HemisphereLight(0x9db5d8, 0x7a5236, 0.55));
+    group.add(new THREE.HemisphereLight(0xaab8cc, 0x6e6052, 0.55));
     // Fake bounce from the sunlit ground into the arcade shade.
     const bounce = new THREE.PointLight(0xffb070, 2.2, 7, 2);
     bounce.position.set(0.5, 0.6, 1.4);
@@ -383,6 +393,7 @@ export default {
       doors: [
         { to: 'house', x: -W + 0.28, z: (HOUSE_DOOR.z0 + HOUSE_DOOR.z1) / 2, r: 0.3 },
         { to: 'veranda', x: W - 0.28, z: (GATE.z0 + GATE.z1) / 2, r: 0.3 },
+        { to: 'hall', x: (HALL_ARCH.x0 + HALL_ARCH.x1) / 2, z: -D + 0.28, r: 0.3 },
       ],
       ambience: {
         background: sky,
@@ -391,7 +402,7 @@ export default {
         environmentIntensity: 0.55,
         // Puts the sunset glow in the sun direction; the sun sits at u ≈ 0.6 in the HDR.
         skyRotation: 2.05,
-        fog: new THREE.FogExp2(0xd8b48a, 0.012),
+        fog: new THREE.FogExp2(0xcfbca4, 0.012),
         exposure: 1.0,
       },
       update(dt, time) {
